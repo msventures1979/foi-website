@@ -113,7 +113,17 @@ export const editions: Edition[] = [
 ];
 
 /** Formate außerhalb der Dinner-Reihe, die im Archiv stehen. */
+export const racingPhotos = photos("2026-12", 24, "FOI Racing Edition am Hockenheimring, Dezember 2026");
+
 export const specials = [
+  {
+    slug: "racing-edition-2026",
+    title: "Racing Edition 2026",
+    venue: "Hockenheimring",
+    period: "Dezember 2026",
+    date: "2026-12-14",
+    cover: "/images/archiv/2026-12/15.webp",
+  },
   {
     slug: "unzer-open-2026",
     title: "Unzer Open 2026",
