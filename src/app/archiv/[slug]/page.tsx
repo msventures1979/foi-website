@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/gallery";
+import { PartnerTiers } from "@/components/partner-tiers";
 import { PageShell } from "@/components/site";
 import { PageHero, SectionTitle } from "@/components/ui";
 import { editionBySlug, editions } from "@/content/editions";
@@ -100,6 +101,17 @@ export default async function EditionPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {e.partners ? (
+        <section aria-labelledby="partner-h" className="border-t border-line py-16 md:py-24">
+          <div className="mx-auto max-w-[1100px] px-4 sm:px-6">
+            <SectionTitle id="partner-h" eyebrow={`Partner der ${e.number}. Edition`} title="Wer den Abend möglich gemacht hat" />
+            <div className="mt-14">
+              <PartnerTiers tiers={e.partners} />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <nav aria-label="Weitere Editionen" className="border-t border-line">
         <div className="mx-auto grid max-w-[1240px] gap-1 sm:grid-cols-2">

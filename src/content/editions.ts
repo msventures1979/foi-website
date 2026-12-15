@@ -3,6 +3,8 @@
  * Daten nur dort, wo sie belegt sind – fehlende Daten bewusst leer lassen statt raten.
  */
 
+import type { Partner } from "./partners";
+
 export type Photo = { src: string; thumb: string; alt: string };
 
 export type Edition = {
@@ -20,6 +22,8 @@ export type Edition = {
   program?: { time?: string; title: string; detail?: string }[];
   photos?: Photo[];
   photoCredit?: string;
+  /** Partner dieses Abends, erste Stufe wird hervorgehoben */
+  partners?: { tier: string; partners: Partner[] }[];
 };
 
 function photos(folder: string, count: number, alt: string): Photo[] {
@@ -129,6 +133,24 @@ export const editions: Edition[] = [
       { time: "14:30", title: "Auf der Strecke", detail: "Gruppen Rookie, Performance und Race, Drift-Fahrten mit Profis" },
       { time: "17:00", title: "Empfang im MotorWorld Inn" },
       { time: "18:00", title: "Dinner und Charity-Auktion", detail: "Mit Auktionator Maik Käbisch" },
+    ],
+    partners: [
+      { tier: "Hauptpartner", partners: [{ name: "KOS Klima", logo: "/images/partner/racing/kos-klima.png", url: "https://kosklima.de/", w: 800, h: 136 }] },
+      {
+        tier: "Partner",
+        partners: [
+          { name: "School of Racing", logo: "/images/partner/racing/school-of-racing.png", url: "https://www.school-of-racing.de/", w: 513, h: 420 },
+          { name: "UNZER", logo: "/images/partner/racing/unzer.png", url: "https://www.unzer.com/de/", w: 800, h: 182 },
+          { name: "billiger.de", logo: "/images/partner/racing/billiger.png", url: "https://www.billiger.de/", w: 800, h: 263 },
+          { name: "ox8 Corporate Finance", logo: "/images/partner/racing/ox8.png", url: "https://ox8-cf.com/", w: 800, h: 507 },
+          { name: "COVADO", logo: "/images/partner/racing/covado.png", url: "https://covado.de/", w: 647, h: 180 },
+          { name: "ROHDE BAIER", logo: "/images/partner/racing/rohde-baier.png", url: "https://rohdebaier.de/", w: 839, h: 90 },
+          { name: "MotorWorld Inn Hockenheimring", logo: "/images/partner/racing/motorworld-inn.png", url: "https://hockenheimring.motorworld-inn.de/", w: 558, h: 420 },
+          { name: "e4Qualification", logo: "/images/partner/racing/e4qualification.png", url: "https://e4qualification.com/", w: 519, h: 111 },
+          { name: "Hockenheimring", logo: "/images/partner/racing/hockenheimring.png", url: "https://www.hockenheimring.de/", w: 661, h: 119 },
+          { name: "marktform", logo: "/images/partner/racing/marktform.png", url: "https://marktform.com/", w: 644, h: 116 },
+        ],
+      },
     ],
     photos: photos("2026-12", 24, "Frontline of Innovation am Hockenheimring, Dezember 2026"),
   },
