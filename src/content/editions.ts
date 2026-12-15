@@ -24,6 +24,8 @@ export type Edition = {
   photoCredit?: string;
   /** Partner dieses Abends, erste Stufe wird hervorgehoben */
   partners?: { tier: string; partners: Partner[] }[];
+  /** Auswahl für die Startseite, wenn die Edition sehr viele Bilder hat */
+  highlights?: Photo[];
 };
 
 function photos(folder: string, count: number, alt: string): Photo[] {
@@ -36,6 +38,8 @@ function photos(folder: string, count: number, alt: string): Photo[] {
     };
   });
 }
+
+const racing = photos("2026-12", 96, "Frontline of Innovation am Hockenheimring, Dezember 2026");
 
 export const editions: Edition[] = [
   {
@@ -121,7 +125,7 @@ export const editions: Edition[] = [
     city: "Hockenheim",
     period: "Dezember 2026",
     date: "2026-12-14",
-    cover: "/images/archiv/2026-12/15.webp",
+    cover: "/images/archiv/2026-12/61.webp",
     summary: [
       "Am 14. Dezember 2026 führte die achte Edition an den Hockenheimring: über 100 Gäste, gemeinsam mit der School of Racing.",
       "Am Nachmittag gehörte die Strecke den Gästen – selbst am Steuer in den Gruppen Rookie, Performance und Race oder als Beifahrer bei Drift-Fahrten mit Profis. Am Abend kamen alle im Restaurant des MotorWorld Inn am Ring zum Dinner zusammen.",
@@ -152,7 +156,8 @@ export const editions: Edition[] = [
         ],
       },
     ],
-    photos: photos("2026-12", 24, "Frontline of Innovation am Hockenheimring, Dezember 2026"),
+    photos: racing,
+    highlights: [1, 8, 9, 16, 20, 24, 28, 29, 33, 36, 40, 43, 48, 50, 61, 66, 68, 71, 74, 76, 79, 85, 88, 92].map((n) => racing[n - 1]),
   },
 ];
 

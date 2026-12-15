@@ -54,10 +54,10 @@ const hosts = [
 ];
 
 const ortBilder = [
-  { src: "/images/archiv/2026-12/12.webp", alt: "Drift-Fahrt vor der Tribüne des Hockenheimrings" },
-  { src: "/images/archiv/2026-12/11.webp", alt: "Drift-Fahrzeug auf der Strecke" },
-  { src: "/images/archiv/2026-12/09.webp", alt: "Sportwagen auf der Boxengasse des Hockenheimrings" },
-  { src: "/images/archiv/2026-12/15.webp", alt: "Leinwand der Racing Edition am Abend" },
+  { src: "/images/archiv/2026-12/43.webp", alt: "Drift-Fahrt vor der Tribüne des Hockenheimrings" },
+  { src: "/images/archiv/2026-12/40.webp", alt: "Drift-Fahrzeug auf der Strecke" },
+  { src: "/images/archiv/2026-12/33.webp", alt: "Sportwagen auf der Boxengasse des Hockenheimrings" },
+  { src: "/images/archiv/2026-12/61.webp", alt: "Leinwand der Racing Edition am Abend" },
   { src: "/images/archiv/2026-12/01.webp", alt: "Banner der Racing Edition am Hockenheimring" },
 ];
 
@@ -171,7 +171,7 @@ export default function Home() {
         <div className="mt-16 grid gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="relative aspect-[4/5] self-start overflow-hidden bg-card md:sticky md:top-28">
             <Image
-              src="/images/archiv/2026-12/22.webp"
+              src="/images/archiv/2026-12/85.webp"
               alt="Charity-Auktion beim Dinner im MotorWorld Inn am Hockenheimring"
               fill
               sizes="(min-width: 768px) 480px, 100vw"
@@ -397,7 +397,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <SectionTitle id="impressionen-h" title="Impressionen" eyebrow={`${latestEdition.period} · ${latestEdition.venue}`} />
           <div className="mt-12">
-            <Gallery color photos={latestEdition.photos ?? []} />
+            <Gallery color photos={latestEdition.highlights ?? latestEdition.photos ?? []} />
           </div>
           <p className="mt-10 text-center">
             <Link href="/archiv" className="border-b border-dim pb-1 text-xs uppercase tracking-[0.24em] text-muted no-underline hover:text-white">

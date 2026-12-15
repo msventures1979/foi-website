@@ -38,6 +38,12 @@ export function Gallery({ photos, credit, color = false }: { photos: Photo[]; cr
     };
   }, [step]);
 
+  // aktives Vorschaubild in der Leiste sichtbar halten
+  useEffect(() => {
+    if (open === null) return;
+    dialogRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [open]);
+
   const current = open === null ? null : photos[open];
 
   return (
@@ -110,7 +116,7 @@ export function Gallery({ photos, credit, color = false }: { photos: Photo[]; cr
                 ›
               </button>
             </div>
-            <ul className="hidden gap-1.5 overflow-x-auto px-4 py-4 sm:flex lg:justify-center">
+            <ul className={`hidden gap-1.5 overflow-x-auto px-4 py-4 sm:flex ${photos.length <= 24 ? "lg:justify-center" : ""}`}>
               {photos.map((p, i) => (
                 <li key={p.src} className="shrink-0">
                   <button
