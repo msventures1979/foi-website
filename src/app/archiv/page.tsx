@@ -17,8 +17,8 @@ export default function ArchivPage() {
 
   return (
     <PageShell>
-      <PageHero image="/images/archiv/2025-11/05.webp" imageAlt="Abend auf dem Fernmeldeturm Mannheim, November 2025" eyebrow="Archiv" title="Sieben Abende." outline="Sieben Orte.">
-        Seit der ersten Edition im OBEN Restaurant findet jeder Abend an einem anderen Ort in Mannheim statt. Hier finden Sie Programm und Bilder der
+      <PageHero image="/images/archiv/2025-11/05.webp" imageAlt="Abend auf dem Fernmeldeturm Mannheim, November 2025" eyebrow="Archiv" title="Acht Abende." outline="Acht Orte.">
+        Seit der ersten Edition im OBEN Restaurant findet jeder Abend an einem anderen Ort statt. Hier finden Sie Programm und Bilder der
         bisherigen Editionen.
       </PageHero>
 

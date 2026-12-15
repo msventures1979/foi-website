@@ -54,11 +54,11 @@ const hosts = [
 ];
 
 const ortBilder = [
-  { src: "/images/start/hero.webp", alt: "Die Alte Schildkrötfabrik in Mannheim von außen" },
-  { src: "/images/start/ort-1.webp", alt: "Gelände der Alten Schildkrötfabrik" },
-  { src: "/images/start/ort-2.webp", alt: "Halle der Alten Schildkrötfabrik mit hohen Fenstern" },
-  { src: "/images/start/ort-3.webp", alt: "Lange Halle der Alten Schildkrötfabrik" },
-  { src: "/images/start/ort-4.webp", alt: "Backsteinfassade der Alten Schildkrötfabrik" },
+  { src: "/images/archiv/2026-12/12.webp", alt: "Drift-Fahrt vor der Tribüne des Hockenheimrings" },
+  { src: "/images/archiv/2026-12/11.webp", alt: "Drift-Fahrzeug auf der Strecke" },
+  { src: "/images/archiv/2026-12/09.webp", alt: "Sportwagen auf der Boxengasse des Hockenheimrings" },
+  { src: "/images/archiv/2026-12/15.webp", alt: "Leinwand der Racing Edition am Abend" },
+  { src: "/images/archiv/2026-12/01.webp", alt: "Banner der Racing Edition am Hockenheimring" },
 ];
 
 export default function Home() {
@@ -110,14 +110,14 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* Editionen 1–6 */}
+      {/* Frühere Editionen */}
       <section aria-labelledby="editionen-h" className="mx-auto max-w-[1100px] px-4 pb-6 pt-16 sm:px-6 md:pb-10 md:pt-28">
         <h2 id="editionen-h" className="sr-only">
           Die bisherigen Editionen
         </h2>
-        <p className="mb-5 text-center text-xs uppercase tracking-[0.24em] text-dim md:hidden">Editionen 1–6 · zum Blättern wischen</p>
+        <p className="mb-5 text-center text-xs uppercase tracking-[0.24em] text-dim md:hidden">Editionen 1–{earlier.length} · zum Blättern wischen</p>
         <ol className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-14 md:overflow-visible md:px-0 md:pb-0">
-          {earlier.map((e) => {
+          {earlier.map((e, i) => {
             const inner = (
               <>
                 <span className="block text-xs uppercase tracking-[0.2em] text-dim">{e.number}. Edition{e.period ? ` · ${e.period}` : ""}</span>
@@ -131,7 +131,7 @@ export default function Home() {
               </>
             );
             return (
-              <li key={e.slug} className="w-[64%] shrink-0 snap-start text-center sm:w-[42%] md:w-auto">
+              <li key={e.slug} className={`w-[64%] shrink-0 snap-start text-center sm:w-[42%] md:w-auto ${i === earlier.length - 1 && earlier.length % 3 === 1 ? "md:col-start-2" : ""}`}>
                 {e.photos ? (
                   <Link href={`/archiv/${e.slug}`} className="group block no-underline">
                     {inner}
@@ -145,7 +145,7 @@ export default function Home() {
         </ol>
       </section>
 
-      {/* Siebte Edition */}
+      {/* Letzte Edition */}
       <section aria-labelledby="zuletzt-h" className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 md:py-20">
         <div className="text-center">
           <p className="text-xs uppercase tracking-[0.28em] text-dim">{latestEdition.number}. Edition · zuletzt</p>
@@ -161,26 +161,26 @@ export default function Home() {
               <>
                 <p className="text-xs uppercase tracking-[0.24em] text-white/80">Ort</p>
                 <p className="mt-1 font-display text-[clamp(22px,3vw,34px)] font-semibold uppercase leading-none">{latestEdition.venue}</p>
-                <p className="mt-1 text-sm text-white/80">Floßwörthstraße 36–38, Mannheim</p>
+                <p className="mt-1 text-sm text-white/80">Am Motodrom 1, Hockenheim</p>
               </>
             }
           />
         </div>
 
-        {/* Speaker + Programm */}
+        {/* Höhepunkt + Programm */}
         <div className="mt-16 grid gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="relative aspect-[4/5] self-start overflow-hidden bg-card md:sticky md:top-28">
             <Image
-              src="/images/menschen/oliver-bierhoff.webp"
-              alt="Oliver Bierhoff"
+              src="/images/archiv/2026-12/22.webp"
+              alt="Charity-Auktion beim Dinner im MotorWorld Inn am Hockenheimring"
               fill
               sizes="(min-width: 768px) 480px, 100vw"
-              className="object-cover object-[58%_30%]"
+              className="object-cover object-[48%_50%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             <div className="absolute bottom-0 p-6 sm:p-8">
-              <p className="text-xs uppercase tracking-[0.24em] text-white/80">Im Gespräch</p>
-              <p className="font-display text-[clamp(30px,4vw,46px)] font-semibold uppercase leading-none">Oliver Bierhoff</p>
+              <p className="text-xs uppercase tracking-[0.24em] text-white/80">Charity-Auktion</p>
+              <p className="font-display text-[clamp(30px,4vw,46px)] font-semibold uppercase leading-none">Rund 19.000 Euro</p>
             </div>
           </div>
           <div>
@@ -353,7 +353,7 @@ export default function Home() {
       {/* Partner */}
       <section aria-labelledby="partner-h" className="border-t border-line py-16 md:py-28">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6">
-          <SectionTitle id="partner-h" eyebrow={`Partner der Edition ${latestEdition.period}`} title="Wer den Abend möglich macht" />
+          <SectionTitle id="partner-h" eyebrow="Partner der Edition Mai 2026" title="Wer den Abend möglich macht" />
           <div className="mt-14 space-y-14">
             {partnerTiers.map((t) => {
               const main = t.tier === "Hauptpartner";

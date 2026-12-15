@@ -110,20 +110,32 @@ export const editions: Edition[] = [
     ],
     photos: photos("2026-05", 20, "Frontline of Innovation in der Alten Schildkrötfabrik Mannheim"),
   },
-];
-
-/** Formate außerhalb der Dinner-Reihe, die im Archiv stehen. */
-export const racingPhotos = photos("2026-12", 24, "FOI Racing Edition am Hockenheimring, Dezember 2026");
-
-export const specials = [
   {
     slug: "racing-edition-2026",
-    title: "Racing Edition 2026",
+    number: 8,
     venue: "Hockenheimring",
+    city: "Hockenheim",
     period: "Dezember 2026",
     date: "2026-12-14",
     cover: "/images/archiv/2026-12/15.webp",
+    summary: [
+      "Am 14. Dezember 2026 führte die achte Edition an den Hockenheimring: über 100 Gäste, gemeinsam mit der School of Racing.",
+      "Am Nachmittag gehörte die Strecke den Gästen – selbst am Steuer in den Gruppen Rookie, Performance und Race oder als Beifahrer bei Drift-Fahrten mit Profis. Am Abend kamen alle im Restaurant des MotorWorld Inn am Ring zum Dinner zusammen.",
+      "Höhepunkt des Abends war die Charity-Auktion mit Auktionator Maik Käbisch: Rund 19.000 Euro kamen für den guten Zweck zusammen.",
+    ],
+    program: [
+      { time: "13:15", title: "Ankunft und Check-in" },
+      { time: "13:45", title: "Drivers Briefing" },
+      { time: "14:30", title: "Auf der Strecke", detail: "Gruppen Rookie, Performance und Race, Drift-Fahrten mit Profis" },
+      { time: "17:00", title: "Empfang im MotorWorld Inn" },
+      { time: "18:00", title: "Dinner und Charity-Auktion", detail: "Mit Auktionator Maik Käbisch" },
+    ],
+    photos: photos("2026-12", 24, "Frontline of Innovation am Hockenheimring, Dezember 2026"),
   },
+];
+
+/** Formate außerhalb der Dinner-Reihe, die im Archiv stehen. */
+export const specials = [
   {
     slug: "unzer-open-2026",
     title: "Unzer Open 2026",
