@@ -147,6 +147,7 @@ export function PageHero({
   children,
   grayscale = false,
   position = "center",
+  footer,
 }: {
   image: string;
   imageAlt?: string;
@@ -156,6 +157,8 @@ export function PageHero({
   children?: React.ReactNode;
   grayscale?: boolean;
   position?: string;
+  /** volle Breite unter Titel und Text, z. B. Partnerlogos */
+  footer?: React.ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden">
@@ -169,6 +172,7 @@ export function PageHero({
           {outline ? <span className="outline-text block">{outline}</span> : null}
         </h1>
         {children ? <div className="mt-6 max-w-2xl text-[17px] leading-relaxed text-white/85 md:text-lg">{children}</div> : null}
+        {footer ? <div className="mt-10 md:mt-14">{footer}</div> : null}
       </div>
     </section>
   );

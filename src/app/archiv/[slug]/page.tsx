@@ -69,6 +69,32 @@ export default async function EditionPage({ params }: Props) {
         }
         title={e.venue}
         outline={e.period}
+        footer={
+          e.partners ? (
+            <div className="border-t border-white/15 pt-6">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-white/60">
+                <a href="#partner-h" className="text-white/60 no-underline hover:text-white">
+                  Partner der {e.number}. Edition
+                </a>
+              </p>
+              <ul className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-5 lg:justify-between lg:gap-x-6">
+                {e.partners
+                  .flatMap((t) => t.partners)
+                  .map((p) => {
+                    const ratio = p.w / p.h;
+                    const height = Math.round(Math.min(32, Math.max(18, Math.sqrt(1500 / ratio))));
+                    return (
+                      <li key={p.name}>
+                        <a href={p.url} target="_blank" rel="noopener noreferrer" title={p.name} className="logo-partner block">
+                          <Image src={p.logo} alt={p.name} width={Math.round(height * ratio)} height={height} style={{ height, width: "auto" }} />
+                        </a>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
+          ) : null
+        }
       />
 
       <section className="mx-auto grid max-w-[1100px] gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:py-24">
