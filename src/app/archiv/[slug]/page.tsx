@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/gallery";
+import { GalleryTabs } from "@/components/gallery-tabs";
 import { PartnerTiers } from "@/components/partner-tiers";
 import { PageShell } from "@/components/site";
 import { PageHero, SectionTitle } from "@/components/ui";
@@ -95,9 +96,25 @@ export default async function EditionPage({ params }: Props) {
 
       <section aria-labelledby="bilder-h" className="border-t border-line py-16 md:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-          <SectionTitle id="bilder-h" eyebrow={`${e.photos.length} Bilder · zum Vergrößern anklicken`} title="Impressionen" />
-          <div className="mt-10 md:mt-14">
-            <Gallery color photos={e.photos} credit={e.photoCredit} />
+          <SectionTitle
+            id="bilder-h"
+            eyebrow={`${e.photos.length + (e.chapters?.reduce((n, c) => n + c.photos.length, 0) ?? 0)} Bilder · zum Vergrößern anklicken`}
+            title="Impressionen"
+          />
+          {e.video ? (
+            <figure className="mt-10 md:mt-14">
+              <video controls playsInline preload="none" poster={e.video.poster} className="aspect-video w-full bg-black">
+                <source src={e.video.src} type="video/mp4" />
+              </video>
+              {e.video.caption ? <figcaption className="mt-3 text-xs text-dim">{e.video.caption}</figcaption> : null}
+            </figure>
+          ) : null}
+          <div className={e.video ? "mt-12" : "mt-10 md:mt-14"}>
+            {e.chapters ? (
+              <GalleryTabs tabs={[{ id: "highlights", label: "Highlights", photos: e.photos }, ...e.chapters]} credit={e.photoCredit} />
+            ) : (
+              <Gallery color photos={e.photos} credit={e.photoCredit} />
+            )}
           </div>
         </div>
       </section>
